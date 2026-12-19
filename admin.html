@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+        <!-- НАВИГАЦИЯ С КНОПКОЙ ВОЙТИ                  -->
+    <!-- ========================================== -->
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="site2.html">Автомобили</a></li>
+            <li><a href = "index.html">Результаты</a></li>
+            <li><a href = "admin.html">Административная панель</a></li>
+        </ul>
+        
+        <!-- Кнопка "Войти" (показывается, если не авторизован) -->
+        <button id="login-btn" class="login-btn">Войти</button>
+        
+        <!-- Профиль пользователя (показывается, если авторизован) -->
+        <div id="user-menu" class="user-menu" style="display: none;">
+            <span id="user-display-name" class="user-name">Пользователь</span>
+            <button id="logout-btn" class="logout-btn-small">Выйти</button>
+        </div>
+    </nav>
+
+<!-- ============================================== -->
+<!-- МОДАЛЬНОЕ ОКНО АУТЕНТИФИКАЦИИ -->
+<!-- ============================================== -->
+<div class="auth-modal" id="auth-modal">
+    <div class="auth-modal-window">
+        <!-- Кнопка закрытия -->
+        <button class="modal-close" id="modal-close">×</button>
+
+        <!-- Заголовок -->
+        <h2 class="auth-title">Добро пожаловать!</h2>
+
+        <!-- Вкладки -->
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Вход</button>
+            <button class="auth-tab" data-tab="register">Регистрация</button>
+        </div>
+
+        <!-- Форма входа -->
+        <form id="login-form" class="auth-form active">
+            <div class="form-group">
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email" placeholder="example@mail.ru" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Пароль:</label>
+                <input type="password" id="login-password" placeholder="••••••" required>
+            </div>
+            <button type="submit" class="auth-btn">Войти</button>
+        </form>
+
+        <!-- Форма регистрации -->
+        <form id="register-form" class="auth-form">
+            <div class="form-group">
+                <label for="register-name">Имя:</label>
+                <input type="text" id="register-name" placeholder="Ваше имя" required>
+            </div>
+            <div class="form-group">
+                <label for="register-email">Email:</label>
+                <input type="email" id="register-email" placeholder="example@mail.ru" required>
+            </div>
+            <div class="form-group">
+                <label for="register-password">Пароль (мин. 6 символов):</label>
+                <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+            </div>
+            <button type="submit" class="auth-btn">Зарегистрироваться</button>
+        </form>
+    </div>
+</div>
+
+    <!-- ЗАГОЛОВОК -->
+    <h1 style="text-align: center; margin: 30px 0;">Административная панель</h1>
+
+    <!-- БЛОК ПРОВЕРКИ ДОСТУПА -->
+    <div id="access-denied" style="display: none; text-align: center; padding: 50px;">
+        <h2 style="color: #e74c3c;">Доступ запрещён</h2>
+        <p>У вас нет прав для просмотра этой страницы.</p>
+        <a href="index.html" style="color: #a0522d;">Вернуться на главную</a>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ АДМИНКИ -->
+    <div id="admin-content" style="display: none;">
+
+        <!-- СТАТИСТИКА -->
+        <section class="admin-stats">
+            <h2>Статистика</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-cars">0</div>
+                    <div class="stat-label">Автомобилей в базе</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-results">0</div>
+                    <div class="stat-label">Результатов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-avg">0</div>
+                    <div class="stat-label">Средняя оценка</div>
+                </div>
+            </div>
+        </section>
+
+<!-- ========================================== -->
+<!-- ФОРМА ДОБАВЛЕНИЯ ИГРЫ (только для админа)  -->
+<!-- ========================================== -->
+<section class="add-car-section" style="margin-bottom: 30px;">
+    <h2>Добавить новый автомобиль</h2>
+    
+    <form id="add-car-form">
+        <div class="form-group">
+            <label for="model">Модель автомобиля:</label>
+            <input type="text" id="model" placeholder="Например: BMW M3 E30" required>
+        </div>
+        <div class="form-group">
+            <label for="brand">Марка:</label>
+            <input type="text" id="brand" placeholder="Например: BMW" required>
+        </div>
+        <div class="form-group">
+            <label for="evaluation">Оценка (0-10):</label>
+            <input type="number" id="evaluation" min="0" max="10" step="0.1" placeholder="9.5" required>
+        </div>
+        <div class="form-group">
+            <label for="imageUrl">Ссылка на картинку:</label>
+            <input type="url" id="imageUrl" placeholder="https://example.com/image.jpg">
+        </div>
+        <div class="form-group">
+            <label for="releaseDate">Дата выпуска:</label>
+            <input type="date" id="releaseDate">
+        </div>
+        <button type="submit" class="submit-btn">Сохранить автомобиль</button>
+    </form>
+</section>
+
+        <!-- ТАБЛИЦА ИГР -->
+        <section class="admin-table-section">
+            <h2>Управление автомобилями</h2>
+            
+            <div class="admin-actions">
+                <button id="export-csv" class="admin-btn export">Экспорт в CSV</button>
+                <button id="refresh-btn" class="admin-btn refresh">Обновить</button>
+            </div>
+            
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Марка</th>
+                            <th>Оценка</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-cars-body">
+                        <tr><td colspan="5" style="text-align: center;">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ПОЛЬЗОВАТЕЛЬ -->
+        <section class="admin-user">
+            <p>Вы вошли как: <strong id="admin-email">—</strong></p>
+            <button id="admin-logout" class="admin-btn logout">Выйти</button>
+        </section>
+
+    </div>
+
+    <!-- ПОДКЛЮЧАЕМ JS -->
+    <script src="js/admin.js"></script>
+
+    <!-- ПОДКЛЮЧАЕМ FIREBASE -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+        import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+        const firebaseConfig = {
+        apiKey: "AIzaSyD-qzMmTE7Q3zuCh7EWGq-QrsYPZjF_vL0",
+        authDomain: "autoline-bd6a3.firebaseapp.com",
+        projectId: "autoline-bd6a3",
+        storageBucket: "autoline-bd6a3.firebasestorage.app",
+        messagingSenderId: "782171266",
+        appId: "1:782171266:web:5f841e715a45b56758c89b"
+    };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        console.log(' Firebase подключен на admin.html');
+
+        window.db = db;
+        window.auth = auth;
+        window.firebaseReady = true;
+    </script>
+
+</body>
+</html>

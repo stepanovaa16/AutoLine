@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoLine — Автомобили</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <input type="checkbox" id="burger-toggle" class="burger-toggle">
+    <label for="burger-toggle" class="burger-label">Меню</label>
+<!-- ============================================== -->
+<!-- НАВИГАЦИЯ С КНОПКОЙ ВОЙТИ -->
+<!-- ============================================== -->
+<nav class="main-nav">
+    <ul class="nav-list">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="site2.html">Автомобили</a></li>
+        <li><a href="admin.html">Административная панель</a></li>
+    </ul>
+
+    <!-- Кнопка "Войти" (показывается, если не авторизован) -->
+    <button id="login-btn" class="login-btn">Войти</button>
+
+    <!-- Профиль пользователя (показывается, если авторизован) -->
+    <div id="user-menu" class="user-menu" style="display: none;">
+        <span id="user-display-name" class="user-name">Пользователь</span>
+        <button id="logout-btn" class="logout-btn-small">Выйти</button>
+    </div>
+</nav>
+
+<!-- ============================================== -->
+<!-- МОДАЛЬНОЕ ОКНО АУТЕНТИФИКАЦИИ -->
+<!-- ============================================== -->
+<div class="auth-modal" id="auth-modal">
+    <div class="auth-modal-window">
+        <!-- Кнопка закрытия -->
+        <button class="modal-close" id="modal-close">×</button>
+
+        <!-- Заголовок -->
+        <h2 class="auth-title">Добро пожаловать!</h2>
+
+        <!-- Вкладки -->
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Вход</button>
+            <button class="auth-tab" data-tab="register">Регистрация</button>
+        </div>
+
+        <!-- Форма входа -->
+        <form id="login-form" class="auth-form active">
+            <div class="form-group">
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email" placeholder="example@mail.ru" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Пароль:</label>
+                <input type="password" id="login-password" placeholder="••••••" required>
+            </div>
+            <button type="submit" class="auth-btn">Войти</button>
+        </form>
+
+        <!-- Форма регистрации -->
+        <form id="register-form" class="auth-form">
+            <div class="form-group">
+                <label for="register-name">Имя:</label>
+                <input type="text" id="register-name" placeholder="Ваше имя" required>
+            </div>
+            <div class="form-group">
+                <label for="register-email">Email:</label>
+                <input type="email" id="register-email" placeholder="example@mail.ru" required>
+            </div>
+            <div class="form-group">
+                <label for="register-password">Пароль (мин. 6 символов):</label>
+                <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+            </div>
+            <button type="submit" class="auth-btn">Зарегистрироваться</button>
+        </form>
+    </div>
+</div>
+<!-- ========================================== -->
+<!-- ПАНЕЛЬ ПОИСКА И ФИЛЬТРОВ                    -->
+<!-- ========================================== -->
+<section class="filters-section">
+    <h2>Поиск и фильтры</h2>
+    
+    <div class="filters-grid">
+        <div class="filter-group">
+            <label for="search-input">Поиск по названию:</label>
+            <input type="text" id="search-input" placeholder="Введите название...">
+        </div>
+        
+        <div class="filter-group">
+            <label for="brand-filter">Марка:</label>
+            <select id="brand-filter">
+                    <option value="">Все марки</option>
+                    <option value="BMW">BMW</option>
+                </select>
+        </div>
+        
+        <div class="filter-group">
+            <label for="evaluation-filter">Мин. оценка:</label>
+            <input type="number" id="evaluation-filter" min="0" max="10" step="0.5" placeholder="0">
+        </div>
+        
+        <div class="filter-group">
+            <label for="sort-filter">Сортировка:</label>
+            <select id="sort-filter">
+                <option value="default">По умолчанию</option>
+                <option value="evaluation-desc">Оценка ↓</option>
+                <option value="evaluation-asc">Оценка ↑</option>
+                <option value="model-asc">Название А-Я</option>
+                <option value="model-desc">Название Я-А</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="filters-actions">
+        <button id="reset-filters" class="reset-btn">Сбросить фильтры</button>
+        <span id="results-count" class="results-count">Найдено: 0</span>
+    </div>
+</section>
+    <div class="card-container" id="games-container">
+        <p id="loading">Загрузка автомобилей...</p>
+    </div>
+<!-- ========================================== -->
+<!-- ЛИДЕРБОРД (ТАБЛИЦА РЕКОРДОВ)               -->
+<!-- ========================================== -->
+<!-- ========================================== -->
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ РЕДАКТИРОВАНИЯ          -->
+<!-- ========================================== -->
+<div class="modal-overlay" id="edit-modal">
+    <div class="modal-window">
+        <h2>Редактировать автомобиль</h2>
+        
+        <form id="edit-form">
+            <!-- Скрытое поле для ID документа -->
+            <input type="hidden" id="edit-id">
+            
+            <div class="form-group">
+                <label for="edit-model">Модель автомобиля:</label>
+                <input type="text" id="edit-model" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-brand">Марка:</label>
+                <input type="text" id="edit-brand" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-evaluation">Оценка (0-10):</label>
+                <input type="number" id="edit-evaluation" min="0" max="10" step="0.1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-imageUrl">Ссылка на картинку:</label>
+                <input type="url" id="edit-imageUrl">
+            </div>
+            
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancel-edit">Отмена</button>
+                <button type="submit" class="save-btn">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <!-- Подключаем JavaScript -->
+    <script src="js/script.js"></script>
+<script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+    import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+    import { getAnalytics } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js';
+    import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyD-qzMmTE7Q3zuCh7EWGq-QrsYPZjF_vL0",
+        authDomain: "autoline-bd6a3.firebaseapp.com",
+        projectId: "autoline-bd6a3",
+        storageBucket: "autoline-bd6a3.firebasestorage.app",
+        messagingSenderId: "782171266",
+        appId: "1:782171266:web:5f841e715a45b56758c89b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);   // ← ДОБАВИЛИ
+    const analytics = getAnalytics(app);
+
+    console.log('Firebase подключен!');
+    console.log('Project ID:', firebaseConfig.projectId);
+    console.log('Firestore готов!');
+    console.log('Auth готов!');
+
+    window.firebaseConfig = firebaseConfig;
+    window.db = db;
+    window.auth = auth;           // ← ДОБАВИЛИ
+    window.firebaseReady = true;
+</script>
+</body>
+</html>
